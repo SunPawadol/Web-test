@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZubaruZBRShop — ร้านขายไอดีเกมแท้ ส่งไว 24 ชม.</title>
+  <meta
+    name="description"
+    content="ZubaruZBRShop ร้านขายไอดีเกมต่างๆ Roblox, Valorant, RoV, Genshin Impact, Free Fire, Steam เติมเงินผ่าน PromptPay รับไอดีทันที 24 ชม."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    ยินดีต้อนรับสู่ ZubaruZBRShop!
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <div class="brand-logo">Z</div>
+        <div class="brand-text"><span id="navShopName">ZubaruZBRShop</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#categories" class="nav-link">หมวดหมู่เกม</a>
+        <a href="#products" class="nav-link">สินค้าทั้งหมด</a>
+        <a href="#how-to-buy" class="nav-link">วิธีสั่งซื้อ</a>
+        <button type="button" class="nav-link" id="navTopupBtn">เติมเงิน</button>
+        <button type="button" class="nav-link" id="navOrdersBtn">ประวัติการซื้อ</button>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="hero-badge">⚡ ระบบส่งไอดีอัตโนมัติ • รองรับ PromptPay QR ฟรี</div>
+            <h1>
+              ซื้อไอดีเกมแท้ราคาคุ้ม<br />
+              กับ <span class="gradient-text" id="heroShopName">ZubaruZBRShop</span>
+            </h1>
+            <p id="heroTagline">
+              รวมไอดีเกมยอดฮิต Roblox, Valorant, RoV, Genshin Impact, Free Fire และ Steam
+              คัดเฉพาะไอดีสะอาด เปลี่ยนรหัสได้ 100% ซื้อปุ๊บรับรหัสผ่านทันที
+            </p>
+            <div class="hero-actions">
+              <a href="#products" class="btn btn-primary">🛒 เลือกซื้อไอดีเกม</a>
+              <button type="button" class="btn btn-cyan" id="heroTopupBtn">💳 เติมเงิน PromptPay</button>
+              <button type="button" class="btn btn-secondary" id="heroOrdersBtn">📦 ไอดีที่ฉันซื้อ</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-value" id="statProducts">0</div>
+              <div class="stat-label">รายการสินค้า</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="statStock">0</div>
+              <div class="stat-label">ไอดีพร้อมส่ง</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value" id="statOrders">0</div>
+              <div class="stat-label">ขายไปแล้ว</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">24 ชม.</div>
+              <div class="stat-label">รับไอดีทันที</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">เลือกตามหมวดหมู่เกม</h2>
+            <p class="section-subtitle">คลิกที่เกมเพื่อกรองดูไอดีที่พร้อมจำหน่าย</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetCategoryBtn">
+            ดูทุกเกม
+          </button>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="productsHeading">ไอดีเกมทั้งหมด</h2>
+            <p class="section-subtitle" id="productsCountLabel">กำลังโหลดรายการสินค้า...</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              class="input"
+              placeholder="🔍 ค้นหาไอดีเกม เช่น Blox Fruits, Valorant, RoV, สกิน..."
+            />
+          </div>
+          <div class="toolbar-filters">
+            <select id="sortSelect" class="select" aria-label="เรียงลำดับสินค้า">
+              <option value="default">เรียงตาม: แนะนำ</option>
+              <option value="price-asc">ราคา: ต่ำ → สูง</option>
+              <option value="price-desc">ราคา: สูง → ต่ำ</option>
+              <option value="stock-desc">สต็อกพร้อมส่งมากสุด</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-secondary);cursor:pointer;">
+              <input type="checkbox" id="inStockOnly" />
+              แสดงเฉพาะที่มีสต็อก
+            </label>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- How To Buy -->
+    <section class="section" id="how-to-buy">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">ขั้นตอนการสั่งซื้อง่ายๆ ใน 4 ขั้นตอน</h2>
+            <p class="section-subtitle">ใช้งานง่าย รองรับทั้งมือถือและคอมพิวเตอร์</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>สมัครสมาชิก / เข้าสู่ระบบ</h3>
+            <p>สร้างบัญชีในเว็บฟรี เพื่อเก็บยอดเครดิตและดูประวัติไอดีเกมที่คุณซื้อไว้ได้ตลอดเวลา</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>สแกนจ่าย PromptPay QR</h3>
+            <p>ระบุยอดเงิน ระบบสร้าง QR พร้อมเพย์ให้ทันที สแกนโอนผ่านแอปธนาคารไหนก็ได้แล้วแนบสลิป</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>เลือกไอดีแล้วกดซื้อทันที</h3>
+            <p>เมื่อมียอดเครดิตแล้ว กดซื้อไอดีเกมที่ต้องการ ระบบจะตัดสต็อกและมอบสิทธิ์ให้คุณทันที</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>รับ ID / Password ทันที</h3>
+            <p>คัดลอกรหัสผ่านในหน้า "ประวัติการซื้อ" แล้วเข้าเกมเปลี่ยนรหัสเป็นของคุณได้เลย</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:6px;">
+          <div class="brand-logo" style="width:32px;height:32px;font-size:0.95rem;">Z</div>
+          <span id="footerShopName">ZubaruZBRShop</span>
+        </div>
+        <p style="font-size:0.84rem;color:var(--text-secondary);">
+          © 2026 ZubaruZBRShop • ร้านขายไอดีเกมคุณภาพ • ติดต่อสอบถามหรือแจ้งปัญหาได้ตลอดเวลา
+        </p>
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
+
+  <!-- Modal: Product Detail -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pmTitle">รายละเอียดไอดีเกม</h3>
+        <button type="button" class="modal-close" data-close="productModal">&times;</button>
+      </div>
+      <div class="modal-body" id="pmBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Auth (Login / Register) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">บัญชีสมาชิก</h3>
+        <button type="button" class="modal-close" data-close="authModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tabLoginBtn">เข้าสู่ระบบ</button>
+          <button type="button" class="tab-btn" id="tabRegisterBtn">สมัครสมาชิกใหม่</button>
+        </div>
+
+        <form id="loginForm" class="form-group" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">ชื่อผู้ใช้ (Username)</label>
+            <input id="loginUsername" class="input" required placeholder="กรอกชื่อผู้ใช้" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">รหัสผ่าน</label>
+            <input id="loginPassword" type="password" class="input" required placeholder="กรอกรหัสผ่าน" />
+          </div>
+          <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+          <div class="info-banner">
+            <strong>บัญชีทดลองใช้งาน:</strong><br />
+            • ลูกค้าทดลอง (มีเครดิต 500 ฿): <code>demo</code> / <code>1234</code><br />
+            • แอดมินเจ้าของร้าน: <code>admin</code> / <code>admin1234</code>
+          </div>
+        </form>
+
+        <form id="registerForm" class="form-group" style="gap:12px;display:none;">
+          <div class="form-group">
+            <label class="form-label" for="regUsername">ตั้งชื่อผู้ใช้ (ภาษาอังกฤษ/ตัวเลข)</label>
+            <input id="regUsername" class="input" required minlength="3" placeholder="เช่น gamer99" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)</label>
+            <input id="regPassword" type="password" class="input" required minlength="4" placeholder="ตั้งรหัสผ่าน" />
+          </div>
+          <button type="submit" class="btn btn-primary">สมัครสมาชิกฟรี</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Top-up PromptPay QR + Slip Upload -->
+  <div class="modal-backdrop" id="topupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">💳 เติมเครดิตผ่าน PromptPay QR</h3>
+        <button type="button" class="modal-close" data-close="topupModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="topupAmount">จำนวนเงินที่ต้องการเติม (บาท)</label>
+          <input id="topupAmount" type="number" min="1" step="1" value="100" class="input" />
+          <div class="quick-amounts">
+            <button type="button" class="chip" data-amount="50">50 ฿</button>
+            <button type="button" class="chip" data-amount="100">100 ฿</button>
+            <button type="button" class="chip" data-amount="200">200 ฿</button>
+            <button type="button" class="chip" data-amount="300">300 ฿</button>
+            <button type="button" class="chip" data-amount="500">500 ฿</button>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div class="qr-header-banner">Thai QR Payment • พร้อมเพย์</div>
+          <div id="qrCanvasWrap"></div>
+          <div style="font-weight:700;font-size:1.1rem;" id="qrAmountText">ยอดโอน: 100.00 บาท</div>
+          <div style="font-size:0.84rem;color:#334155;" id="qrReceiverText"></div>
+        </div>
+
+        <form id="topupForm" class="form-group" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="slipFile">แนบรูปสลิปการโอนเงิน</label>
+            <input id="slipFile" type="file" accept="image/*" class="input" required />
+            <img id="slipPreviewImg" class="slip-preview" alt="ตัวอย่างสลิป" style="display:none;" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="slipNote">หมายเหตุ / เวลาโอน (ไม่บังคับ)</label>
+            <input id="slipNote" class="input" placeholder="เช่น โอนเวลา 14:30 น." />
+          </div>
+          <button type="submit" class="btn btn-primary">ส่งสลิปแจ้งเติมเงิน</button>
+        </form>
+
+        <div class="info-banner">
+          💡 โหมดประหยัด (ไม่เสียค่า API ตรวจสลิป): หลังส่งสลิป เจ้าของร้านสามารถตรวจสอบและกดอนุมัติเครดิตได้ที่หน้า <strong>หลังบ้าน (Admin)</strong> ทันที
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: My Orders -->
+  <div class="modal-backdrop" id="ordersModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">📦 ประวัติการสั่งซื้อและเติมเงินของฉัน</h3>
+        <button type="button" class="modal-close" data-close="ordersModal">&times;</button>
+      </div>
+      <div class="modal-body" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Panel -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">🛠️ ระบบหลังบ้านเจ้าของร้าน (Admin Panel)</h3>
+        <button type="button" class="modal-close" data-close="adminModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs" id="adminTabs">
+          <button type="button" class="tab-btn active" data-admin-tab="topups">
+            อนุมัติสลิป <span id="pendingTopupsBadge"></span>
+          </button>
+          <button type="button" class="tab-btn" data-admin-tab="stock">จัดการสต็อกไอดี</button>
+          <button type="button" class="tab-btn" data-admin-tab="products">เพิ่ม/ลบสินค้า</button>
+          <button type="button" class="tab-btn" data-admin-tab="settings">ตั้งค่าร้าน & PromptPay</button>
+        </div>
+        <div id="adminTabContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="promptpay.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
